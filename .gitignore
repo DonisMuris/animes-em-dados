@@ -1,0 +1,7 @@
+node_modules/
+dist/
+src/.observablehq/
+data/raw/
+data/star/
+__pycache__/
+.claude/

@@ -1,0 +1,69 @@
+@import url("observablehq:default.css");
+@import url("tokens.css");
+@import url("simples.css");
+:root {
+  --theme-background: var(--bg); --theme-background-alt: var(--surface); --theme-foreground: var(--ink);
+  --theme-foreground-alt: var(--ink); --theme-foreground-muted: var(--ink-muted); --theme-foreground-faint: var(--axis);
+  --theme-foreground-fainter: var(--axis); --theme-foreground-faintest: var(--line); --theme-foreground-focus: var(--accent);
+  --sans-serif: system-ui, "Segoe UI", sans-serif; --serif: var(--sans-serif);
+  color-scheme: light dark;
+}
+body {background: var(--bg); color: var(--ink);}
+h1, h2 {font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; max-width: 30ch; color: var(--ink);}
+h1 {font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.12; border-left: 6px solid var(--accent); padding-left: .6em;}
+h2 {font-size: 1.25rem; margin-top: 2.5rem;}
+p, li {max-width: 68ch;}
+a {color: var(--accent); text-decoration: underline; text-underline-offset: .15em;}
+:focus-visible {outline: 3px solid var(--focus) !important; outline-offset: 2px; border-radius: 3px;}
+.selo {color: var(--ink-2); font-size: .9rem;}
+.kpis {display: grid; grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 0;}
+.kpis div {background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem;}
+.kpis dt {font-size: .85rem; color: var(--ink-2);}
+.kpis dd {margin: .2rem 0 0; font-size: 1.7rem; font-weight: 750; font-variant-numeric: tabular-nums;}
+.kpis small {display: block; font-size: .78rem; font-weight: 400; color: var(--ink-muted);}
+.filtros {display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1rem 0;}
+.filtros label {display: grid; gap: .25rem; font-size: .85rem; color: var(--ink-2);}
+.filtros select, .filtros button {min-height: 36px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 0 .7rem;}
+.filtros button {cursor: pointer; transition: transform .12s;}
+.filtros button:active {transform: translateY(1px);}
+.filtros button:disabled {color: var(--ink-muted); cursor: default;}
+.painel {background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; overflow: hidden;}
+.painel svg {display: block; max-width: 100%; height: auto; color: var(--ink-2);}
+.cursor {display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: center; margin-top: .5rem; font-size: .9rem;}
+.cursor input {accent-color: var(--accent); width: 100%; min-height: 32px; margin: 0;}
+.leitura {min-height: 2.8em; margin: .5rem 0 0; font-variant-numeric: tabular-nums;}
+.estado {padding: 2.5rem 1rem; text-align: center; color: var(--ink-2); border: 2px dashed var(--axis); border-radius: 8px;}
+details {margin: .8rem 0;}
+summary {cursor: pointer; min-height: 28px; color: var(--ink-2);}
+.rolagem {max-height: 22rem; overflow: auto;}
+.rolagem table {font-variant-numeric: tabular-nums; max-width: none;}
+#observablehq-footer {color: var(--ink-muted);}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {transition: none !important; animation: none !important; scroll-behavior: auto !important;}
+}
+.legenda {list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding: 0; margin: .6rem 0; font-size: .85rem; color: var(--ink-2);}
+.legenda li {display: inline-flex; align-items: center; gap: .4rem;}
+.legenda li[hidden] {display: none;}
+.aviso {border-left: 4px solid var(--axis); padding: .4rem .8rem; background: var(--surface);}
+.aviso[hidden] {display: none;}
+.duas {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem;}
+.titulos, .achados {list-style: none; padding: 0; margin: 0;}
+.titulos {max-height: 26rem; overflow: auto; border: 1px solid var(--line); border-radius: 8px;}
+.titulos li, .achados li {max-width: none; margin: 0;}
+.titulos button, .achados button {display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; width: 100%; min-height: 44px; padding: .35rem .7rem; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 0; border-bottom: 1px solid var(--line); cursor: pointer;}
+.titulos button[aria-pressed="true"] {box-shadow: inset 4px 0 0 var(--accent); font-weight: 700;}
+.titulos button:focus-visible, .achados button:focus-visible {outline-offset: -3px;}
+.titulos small, .achados small, .ficha h3 small {display: block; font-weight: 400; font-size: .8rem; color: var(--ink-muted);}
+.achados button {display: block; max-width: 40rem;}
+.filtros input[type="search"] {min-height: 36px; width: min(24rem, 78vw); font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 0 .7rem;}
+.ficha:not(:empty) {background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: .4rem 1rem; margin-top: 1rem;}
+.ficha h3 {color: var(--ink); margin: .6rem 0;}
+.ico {display: inline-block; width: 8px; height: 8px; border: 2px solid; flex: none;}
+.ico.traco {width: 16px; height: 0; border: 0; border-top: 2px solid var(--axis);}
+.estudios button {grid-template-columns: 1fr auto auto;}
+.amostra {display: inline-block; width: 16px; height: 14px; border: 1px solid var(--axis); border-radius: 3px; flex: none;}
+.mapa {overflow-x: auto;}
+.pares {list-style: none; padding: 0; margin: 0 0 1rem;}
+.pares li {display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: center; padding: .35rem 0; border-bottom: 1px solid var(--line); max-width: none;}
+.pares small {display: block; color: var(--ink-muted); font-size: .8rem;}
+.mapa h3 {color: var(--ink); margin: .4rem 0;}

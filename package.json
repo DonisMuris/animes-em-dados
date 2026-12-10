@@ -1,0 +1,12 @@
+{
+  "name": "mal-dashboards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "observable preview --no-open",
+    "build": "node scripts/validate-palette.mjs && observable build",
+    "test": "node tests/site.mjs",
+    "prints": "node scripts/prints.mjs"
+  },
+  "dependencies": {"@observablehq/framework": "1.13.4"}
+}

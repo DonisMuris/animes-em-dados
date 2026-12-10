@@ -1,0 +1,21 @@
+{
+  "linhas_brutas": 30075,
+  "animes": 29936,
+  "snapshot": "2026-04-24",
+  "tabelas": {
+    "dim_demografia": 5,
+    "dim_estudio": 1373,
+    "dim_fonte": 17,
+    "dim_genero": 21,
+    "dim_tema": 52,
+    "dim_tempo": 109,
+    "fato_anime": 29936,
+    "ponte_demografia": 11140,
+    "ponte_estudio": 19609,
+    "ponte_genero": 42786,
+    "ponte_tema": 25380
+  },
+  "sha256": {
+    "anime_dataset.csv@patelris_2026": "a3fe87cb4d9df40a092f67fa73247b59cf790cfb7f5b6f0d693c60ef899e1c1f"
+  }
+}
