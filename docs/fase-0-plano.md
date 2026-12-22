@@ -1,6 +1,6 @@
 # Fase 0: plano do projeto MAL
 
-Data: 29/11/2026. Status: **aguardando aprovação**. Nenhum código de produto foi escrito e nenhum dataset foi baixado.
+Data: 29/11/2026. Plano inicial, mantido como registro. Ele virou os estudos D1 a D5; depois o projeto foi simplificado para o Painel, a Corrida e o Duelo (ver a página Sobre do site).
 
 ## 1. A fonte primária do briefing não existe mais
 

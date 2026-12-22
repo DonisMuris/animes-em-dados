@@ -14,7 +14,6 @@ O pipeline do autor também descarta fontes que não conhece (ex.: *Unknown*), u
 ## Consequências
 - `fato_status` e o `svanoo` saíram do ETL. D1 a D5 não os usam.
 - A sugestão de baixar `anime_anime.csv` (D4, D5 e D2) está **retirada**: a mesma origem.
-- O arquivo bruto baixado aguarda decisão sobre apagar.
 
 ## Alternativas
 
@@ -28,6 +27,6 @@ O pipeline do autor também descarta fontes que não conhece (ex.: *Unknown*), u
 Cláusulas a ler antes de A: 3(a)(xii), sobre alterar o conteúdo, e 4(b), sobre avisar no lançamento.
 
 ## Escolha
-Opção A, API oficial. Extrator escrito e testado com servidor local (11 testes); **nenhuma chamada real ao MAL foi feita**. Falta o Client ID.
+Opção A, API oficial. Extrator escrito e testado com servidor local (11 testes); **nenhuma chamada real ao MAL foi feita**. O D6 ficou fora da versão publicada.
 
 A mesma chamada devolve `related_anime`, que pode substituir a franquia inferida do título em D2, D4 e D5. Reprocessar esses painéis pode mudar números já publicados nos documentos.
