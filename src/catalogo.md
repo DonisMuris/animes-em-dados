@@ -2,6 +2,8 @@
 title: Catálogo
 ---
 
+<p class="aviso">Primeira versão do projeto (novembro de 2026), mantida como histórico. A versão atual é o <a href="./">Painel</a>. <a href="./metodo#historico-do-projeto">Ver o histórico</a></p>
+
 <div id="d1"><div class="estado" role="status">Carregando o catálogo…</div></div>
 
 ```js

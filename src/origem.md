@@ -2,6 +2,8 @@
 title: Material de origem
 ---
 
+<p class="aviso">Primeira versão do projeto (novembro de 2026), mantida como histórico. A versão atual é o <a href="./">Painel</a>. <a href="./metodo#historico-do-projeto">Ver o histórico</a></p>
+
 <div id="d5"><div class="estado" role="status">Carregando as fontes…</div></div>
 
 ```js

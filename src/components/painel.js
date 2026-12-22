@@ -1,5 +1,5 @@
 import {genero} from "./generos.js";
-import {FORMATO, abrir, barras, busca, capa, capasLigadas, comBalao, curto, el, ficha, gravarURL, ligarCapas, nota, num, opcoes} from "./base.js";
+import {FORMATO, abrir, barras, busca, comBalao, curto, el, ficha, gravarURL, nota, num, opcoes} from "./base.js";
 
 const INI = 1960, FIM = 2025, MIN_NOTA = 10000, CURTA = 8, LONGA = 20;
 const PADRAO = {de: INI, ate: FIM, formato: "", genero: "", estudio: "", ordem: "pessoas", estudios: "pessoas", generos: "n", n: 15, ne: CURTA, ng: CURTA, temporadas: "juntar"};
@@ -82,10 +82,8 @@ export function painel(dados, raiz) {
   const ordem = opcoes("Ordenar animes por", ORDEM, s.ordem, (v) => muda({ordem: v}));
   const medida = opcoes("Medir estúdios por", [["pessoas", "Popularidade"], ["n", "Nº de animes"]], s.estudios, (v) => muda({estudios: v}));
   const medidaG = opcoes("Medir gêneros por", [["n", "Nº de animes"], ["media", "Público médio"]], s.generos, (v) => muda({generos: v}));
-  const temporadas = el("input", {type: "checkbox", id: "juntar"}), capas = el("input", {type: "checkbox", id: "capas"});
+  const temporadas = el("input", {type: "checkbox", id: "juntar"});
   temporadas.onchange = () => muda({temporadas: temporadas.checked ? "juntar" : "separar"});
-  capas.checked = capasLigadas();
-  capas.onchange = () => { ligarCapas(capas.checked); topL.replaceChildren(); atualizar(); };
   const notaTop = el("p", {class: "discreto"}), notaG = el("p", {class: "discreto"}), notaRodape = el("p", {class: "discreto"});
   const dlg = el("dialog", {class: "ficha-modal", "aria-label": "Detalhes do anime"});
   dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
@@ -102,7 +100,7 @@ export function painel(dados, raiz) {
       cartao("", "Nota média por ano", null, notas, notaRodape)),
     el("div", {class: "grade"},
       cartao("top", "Ranking de animes", ordem, topL, notaTop,
-        el("div", {class: "rodape"}, mais, el("label", {class: "marcar"}, temporadas, "Juntar temporadas"), el("label", {class: "marcar"}, capas, "Mostrar capas"))),
+        el("div", {class: "rodape"}, mais, el("label", {class: "marcar"}, temporadas, "Juntar temporadas"))),
       el("div", {class: "coluna"}, cartao("", "Estúdios", medida, estL, el("div", {class: "rodape"}, maisE)), cartao("", "Gêneros", medidaG, genL, notaG, el("div", {class: "rodape"}, maisG)))),
     dlg
   );
@@ -255,7 +253,7 @@ export function painel(dados, raiz) {
     notaTop.textContent = !top.length ? "Nenhum anime com esses filtros. Remova um deles acima."
       : {pessoas: "Pessoas que têm o anime na lista do MyAnimeList.", nota: "Nota de 0 a 10. Só animes com 10 mil pessoas ou mais.", fav: "Pessoas que marcaram o anime como favorito."}[s.ordem]
         + (s.temporadas === "juntar" ? " Cada série aparece uma vez, pela parte que lidera." : "");
-    barras(topL, top.map(({a, n}) => ({k: a.id, nome: a.nome, v: a[s.ordem], rotulo: s.ordem === "nota" ? nota(a.nota) : curto(a[s.ordem]), a, capa: () => capa(a), extra: n > 1 ? `+${n - 1}` : null})), {
+    barras(topL, top.map(({a, n}) => ({k: a.id, nome: a.nome, v: a[s.ordem], rotulo: s.ordem === "nota" ? nota(a.nota) : curto(a[s.ordem]), a, extra: n > 1 ? `+${n - 1}` : null})), {
       max: s.ordem === "nota" ? 10 : undefined, podio: true, aoClicar: (d) => mostrar(d.a),
       rotulo: (d, p) => `${p}º: ${d.nome}${d.extra ? ` e mais ${d.extra.slice(1)} da mesma série` : ""}, ${d.rotulo}. Abrir detalhes`,
       dica: ({a, extra}) => [a.nome, `Nota ${nota(a.nota)} · ${curto(a.pessoas)} pessoas`, `${a.ano} · ${a.es[0] ?? "estúdio não informado"}`, extra ? `${extra.slice(1)} outras partes da série no filtro` : null, "Clique para ver detalhes"]

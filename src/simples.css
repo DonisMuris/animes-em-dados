@@ -137,7 +137,7 @@ a.botao[href] {color: var(--ink); text-decoration: none;}
   .cartao {padding: .9rem;}
 }
 
-/* Ajustes de 09/12: personalidade, capas, pódio, busca e nota por ano */
+/* Ajustes de 09/12: personalidade, pódio, busca e nota por ano */
 .marca[href] {display: inline-flex; align-items: center; gap: .5rem;}
 .marca[href]::before {content: ""; width: 18px; height: 18px; flex: none; background: var(--accent);
   clip-path: polygon(0 0, 100% 0, 100% 22%, 0 22%, 0 39%, 76% 39%, 76% 61%, 0 61%, 0 78%, 52% 78%, 52% 100%, 0 100%);}
@@ -155,19 +155,15 @@ h1.titulo .destaque {text-decoration: underline; text-decoration-color: var(--ac
 .linha {transition: transform .15s ease-out;}
 .linha:hover {transform: translateX(2px);}
 
-/* Capas: miniatura ao lado do nome, sem empurrar o número. */
+/* Nome com etiqueta (+n temporadas), sem empurrar o número. */
 .linha .nome {display: flex; align-items: center; gap: .55rem; min-width: 0;}
 .linha .nome .texto {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;}
-.capa {flex: none; width: 30px; height: 42px; object-fit: cover; border-radius: 4px; background: var(--line);}
-.linha.com-capa {grid-template-areas: "p c n v" "p c t t"; grid-template-columns: 1.6rem auto minmax(0, 1fr) auto; min-height: 56px;}
-.linha.com-capa .capa {grid-area: c;}
 .extra {flex: none; font-size: .72rem; font-weight: 700; color: var(--ink-2); background: var(--line); border-radius: 99px; padding: .05rem .45rem;}
 
 /* Pódio: os três primeiros ganham selo e peso; as barras seguem com a cor do dado. */
 .podio .pos {display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: .85rem; font-weight: 800; color: var(--ink); background: var(--line);}
 .podio.p1 .pos {background: var(--accent); color: var(--on-accent);}
 .podio .texto {font-weight: 700;}
-.podio .capa {width: 36px; height: 50px;}
 .podio.p1 .trilho i {height: 10px;}
 
 /* Busca no painel */
@@ -196,11 +192,9 @@ h1.titulo .destaque {text-decoration: underline; text-decoration-color: var(--ac
 .grade.tempo .cartao {margin-bottom: 0;}
 .grade.tempo {margin-bottom: 1rem;}
 
-/* Ficha com capa */
+/* Ficha */
 .ficha-topo {display: grid; gap: 1rem; align-items: start;}
-.ficha-topo.com-capa {grid-template-columns: auto minmax(0, 1fr);}
 .ficha-topo .etiquetas {margin: .7rem 0 0;}
-.capa.grande {width: 96px; height: 136px; border-radius: 8px;}
 .ficha-modal .serie {font-size: .88rem; color: var(--ink-2); margin: 0 0 1.1rem;}
 .ficha-modal .serie strong {color: var(--ink);}
 
@@ -211,9 +205,6 @@ h1.titulo .destaque {text-decoration: underline; text-decoration-color: var(--ac
 @media (max-width: 560px) {
   .marca[href] {display: none;} /* a regra de cima, mais específica, anulava a que esconde o nome no celular */
   .busca {min-width: 0; width: 100%;}
-  .linha.com-capa {grid-template-columns: 1.4rem auto minmax(0, 1fr) auto; column-gap: .45rem;}
-  .linha.com-capa .capa {width: 26px; height: 36px;}
-  .capa.grande {width: 72px; height: 102px;}
   .abertura::before {mask-image: linear-gradient(90deg, transparent 30%, #000 100%); -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);}
 }
 @media (prefers-reduced-motion: reduce) {

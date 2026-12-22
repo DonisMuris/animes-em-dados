@@ -2,6 +2,8 @@
 title: Gêneros
 ---
 
+<p class="aviso">Primeira versão do projeto (novembro de 2026), mantida como histórico. A versão atual é o <a href="./">Painel</a>. <a href="./metodo#historico-do-projeto">Ver o histórico</a></p>
+
 <div id="d3"><div class="estado" role="status">Carregando os gêneros…</div></div>
 
 ```js

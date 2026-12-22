@@ -9,9 +9,14 @@ title: Sobre
 - **Popularidade:** quantas pessoas têm o anime na lista. Inclui quem ainda planeja ver.
 - **Coprodução:** conta inteira para cada estúdio.
 - **Temporadas:** o MyAnimeList cadastra cada uma como um anime. No ranking, “Juntar temporadas” mostra cada série uma vez; a série é deduzida do nome, então às vezes erra.
-- **Capas:** vêm direto do servidor do MyAnimeList, então seu navegador acessa esse servidor ao exibi-las. Dá para desligar em “Mostrar capas”.
 - **Gêneros:** um anime pode ter vários, então a lista conta animes, não pessoas.
 
-## Estudos estatísticos
+## Histórico do projeto
 
-Uma versão técnica, para quem quiser ir além: [catálogo](./catalogo), [estúdios](./estudios), [gêneros](./generos), [popularidade × qualidade](./popularidade) e [material de origem](./origem).
+O projeto começou em novembro de 2026 com cinco estudos mais técnicos, com estatística na tela. Depois virou este painel, mais simples de usar. Os estudos ficam aqui para mostrar essa evolução, do jeito que eram:
+
+1. [Catálogo](./catalogo): quantos animes saem por ano e formato, e como as notas se distribuem
+2. [Estúdios](./estudios): nota média e regularidade de cada estúdio ao longo do tempo
+3. [Gêneros](./generos): como cada gênero ganha ou perde espaço, e quais aparecem juntos
+4. [Popularidade × qualidade](./popularidade): quem tem nota acima ou abaixo do esperado para o tamanho do público
+5. [Material de origem](./origem): a nota de cada origem (mangá, light novel, original) comparada à dos originais

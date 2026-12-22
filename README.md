@@ -22,7 +22,7 @@ Painel interativo com **12 mil animes** do MyAnimeList, de 1960 a 2025. Dá para
 | Trocar para **Melhor nota** ou **Mais favoritos** | O ranking se reorganiza com animação |
 | Clicar em um **anime** | Abre a ficha, com atalho para o duelo |
 | **Sortear um anime** | Sorteia um bem avaliado dentro dos seus filtros |
-| **Buscar** | Digite o nome e a ficha abre, com capa e as outras partes da série |
+| **Buscar** | Digite o nome e a ficha abre, com as outras partes da série |
 | **Juntar temporadas** | Cada série aparece uma vez no ranking |
 | Copiar o **endereço da página** | Os filtros vão junto: quem abrir vê o mesmo painel |
 

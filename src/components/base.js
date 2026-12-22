@@ -26,25 +26,13 @@ export function el(tag, props = {}, ...filhos) {
 }
 
 export function abrir(d) {
-  const t = d.t.map(([id, nome, original, f, ano, pessoas, n, fav, es, gs, ep, capa, serie]) => ({
+  const t = d.t.map(([id, nome, original, f, ano, pessoas, n, fav, es, gs, ep, serie]) => ({
     id, nome, original: original || null, formato: d.formatos[f], ano, pessoas, nota: n / 100, fav, es: es.map((i) => d.estudios[i]), gs: gs.map((i) => d.generos[i]), ep,
-    capa: capa || null, serie: serie || 0
+    serie: serie || 0
   }));
   const series = new Map();
   for (const a of t) if (a.serie) (series.get(a.serie) ?? series.set(a.serie, []).get(a.serie)).push(a); // já em ordem de popularidade
   return {t, porId: new Map(t.map((a) => [a.id, a])), series};
-}
-
-// Capas: opcionais, vindas do servidor do MyAnimeList. A escolha fica salva neste navegador.
-const CHAVE_CAPAS = "animes-capas";
-export const capasLigadas = () => { try { return localStorage.getItem(CHAVE_CAPAS) !== "0"; } catch { return true; } };
-export const ligarCapas = (v) => { try { localStorage.setItem(CHAVE_CAPAS, v ? "1" : "0"); } catch {} };
-export function capa(a, grande = false) {
-  if (!a.capa || !capasLigadas()) return null;
-  const img = el("img", {class: grande ? "capa grande" : "capa", src: `https://cdn.myanimelist.net/images/anime/${a.capa}${grande ? "" : "t"}.jpg`, alt: "",
-    loading: "lazy", decoding: "async", referrerpolicy: "no-referrer", width: grande ? 120 : 30, height: grande ? 170 : 42});
-  img.onerror = () => img.remove();
-  return img;
 }
 
 export const semAcento = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -81,18 +69,13 @@ export function barras(lista, itens, {max, aoClicar, ativo = null, dica, rotulo,
       li.dataset.k = k;
       comBalao(b, () => li.dica());
     }
-    // Por classe, não por posição: a capa entra e sai como filho do botão.
     const b = li.firstChild, [pos, nome, valor, trilho] = [".pos", ".nome", ".valor", ".trilho"].map((c) => b.querySelector(`:scope > ${c}`)), p = d.pos ?? i + 1;
     pos.textContent = p;
     li.className = podio && p <= 3 ? `podio p${p}` : "";
-    // Capa e etiqueta mudam com o item; o texto fica num span próprio para não perder a animação.
-    b.querySelector(":scope > .capa")?.remove();
+    // A etiqueta muda com o item; o texto fica num span próprio para não perder a animação.
     nome.querySelector(".extra")?.remove();
-    const c = d.capa?.();
-    if (c) b.insertBefore(c, nome); // coluna própria: a barra segue com a largura toda
     nome.querySelector(".texto").textContent = d.nome;
     if (d.extra) nome.append(el("span", {class: "extra"}, d.extra));
-    b.classList.toggle("com-capa", !!c);
     valor.textContent = d.rotulo;
     trilho.firstChild.style.width = `${Math.max(0.5, (100 * d.v) / topo)}%`;
     b.setAttribute("aria-label", rotulo(d, p));
@@ -140,9 +123,8 @@ export function gravarURL(estado, padrao) {
 export function ficha(a, acoes = [], partes = []) {
   const item = (t, v) => el("div", {}, el("dt", {}, t), el("dd", {}, v));
   const outras = partes.filter((x) => x !== a);
-  const c = capa(a, true);
   return [
-    el("div", {class: c ? "ficha-topo com-capa" : "ficha-topo"}, c ? el("a", {href: `https://myanimelist.net/anime/${a.id}`, target: "_blank", rel: "noopener", "aria-label": `Capa de ${a.nome} no MyAnimeList`}, c) : null,
+    el("div", {class: "ficha-topo"},
       el("div", {}, el("h2", {}, a.nome), a.original ? el("p", {class: "discreto"}, a.original) : null,
         el("p", {class: "etiquetas"}, a.gs.map((g) => el("span", {}, genero(g)))))),
     el("dl", {class: "ficha-dados"}, item("Nota", nota(a.nota)), item("Pessoas na lista", curto(a.pessoas)), item("Favoritos", curto(a.fav)), item("Lançamento", `${a.ano}`), item("Episódios", a.ep ? num(a.ep) : "–"), item("Formato", FORMATO[a.formato])),

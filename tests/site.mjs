@@ -24,7 +24,7 @@ const busca = () => js("location.search");
 const num = (n) => new Intl.NumberFormat("pt-BR").format(n);
 const E = (k) => d.estudios.indexOf(k), G = (k) => d.generos.indexOf(k);
 // Com "Juntar temporadas" (padrão), cada série aparece uma vez: fica a primeira na ordem dada.
-const juntar = (ls) => { const v = new Set(); return ls.filter((a) => !a[12] || (!v.has(a[12]) && v.add(a[12]))); };
+const juntar = (ls) => { const v = new Set(); return ls.filter((a) => !a[11] || (!v.has(a[11]) && v.add(a[11]))); };
 
 // Painel: os números da tela conferem com o arquivo, recalculados aqui.
 await teste("painel mostra o catálogo", async () => {
@@ -111,7 +111,7 @@ await teste("sem resultado explica a saída; URL inválida volta ao padrão", as
   assert.equal(await txt(".numeros dd"), num(d.t.length));
 });
 
-await teste("busca abre a ficha, com capa e a série", async () => {
+await teste("busca abre a ficha, com a série", async () => {
   await nav.ir("");
   await js("document.querySelector('#busca-painel').focus()");
   await nav.escrever("fullmetal brotherhood");
@@ -120,7 +120,6 @@ await teste("busca abre a ficha, com capa e a série", async () => {
   await espera(300);
   assert.equal(await txt("dialog h2"), "Fullmetal Alchemist: Brotherhood");
   assert.match(await txt("dialog .serie"), /Mesma série/);
-  assert.match(await js("document.querySelector('dialog img.capa')?.src ?? ''"), /^https:\/\/cdn\.myanimelist\.net\/images\/anime\/\d+\/\d+\.jpg$/);
   assert.equal(await js("document.querySelector('#busca-painel').value"), "", "campo limpa depois de escolher");
 });
 await teste("gêneros contam animes; ver mais mostra 20 estúdios", async () => {
@@ -135,16 +134,13 @@ await teste("gêneros contam animes; ver mais mostra 20 estúdios", async () => 
   assert.match(await busca(), /ne=20/);
   assert.ok(g >= 0);
 });
-await teste("capas: desligar some com elas e a escolha fica salva", async () => {
+await teste("sem capas: nenhuma imagem do MyAnimeList no site", async () => {
   await nav.ir("");
-  assert.equal(await js("document.querySelectorAll('.top img.capa').length"), 15);
-  await js("document.querySelector('#capas').click()");
-  await espera(400);
-  assert.equal(await js("document.querySelectorAll('img.capa').length"), 0);
-  await nav.ir("");
-  assert.equal(await js("document.querySelectorAll('img.capa').length"), 0, "lembrou da escolha");
-  await js("document.querySelector('#capas').click()");
-  await espera(400);
+  await botao("Sortear um anime");
+  await espera(300);
+  assert.equal(await js("document.querySelectorAll('img').length"), 0);
+  assert.equal(await js("document.querySelector('#capas')"), null);
+  assert.ok(!JSON.stringify(d).includes("/images/anime/"), "catálogo sem endereço de capa");
 });
 await teste("nota por ano aparece e segue o período, também em filtro pequeno", async () => {
   await nav.ir("?estudio=Studio%20Ghibli");
