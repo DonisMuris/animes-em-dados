@@ -13,7 +13,7 @@ SNAP_P = "2026-04-24"
 STAR.mkdir(parents=True, exist_ok=True)
 WEB.mkdir(parents=True, exist_ok=True)
 if not P.exists():
-    sys.exit(f"Falta {P}. Veja docs/dados.md para baixar.")
+    sys.exit(f"Falta {P}. Veja "Como refazer os dados" no README.")
 
 c = duckdb.connect()
 c.execute("create table p_raw as select * from read_csv(?, sample_size=-1, quote='\"', escape='\"')", [str(P)])

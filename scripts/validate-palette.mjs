@@ -37,7 +37,7 @@ for (const [mode, t] of Object.entries(themes)) {
     check(`${mode} polos divergentes ${k}`, dE(div[0], div[6], k), 15);
     for (let i = 0; i < 3; i++) check(`${mode} div-${i + 1}/div-${7 - i} ${k}`, dE(div[i], div[6 - i], k), 8);
   }
-  // No D3 a escala divide a página com A e B. Em daltonismo o mínimo é 5,2 (docs/ux/cores.md, DD-27); aqui só visão normal.
+  // No D3 a escala divide a página com A e B. Em daltonismo o mínimo aceito é 5,2; aqui só visão normal.
   for (const i of [1, 2]) div.forEach((c, j) => check(`${mode} cat-${i}/div-${j + 1} normal`, dE(t[`cat-${i}`], c, "normal"), 15));
   const L = seq.map((c) => lab(rgb(c))[0] * (mode === "light" ? -1 : 1));
   L.slice(1).forEach((v, i) => check(`${mode} seq monótona ${i + 1}`, (v - L[i]) * 100, 1));

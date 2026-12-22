@@ -66,14 +66,15 @@ npm install
 npm run dev
 ```
 
-| Comando | Para quê |
-|---|---|
-| `npm run build` | Valida a paleta e gera o site em `dist/` |
-| `npm test` | Usa o site num navegador real e confere os números da tela |
-| `npm run prints` | Refaz os prints e GIFs deste README (precisa de ffmpeg) |
-| `python etl/simples.py` | Refaz os dados a partir do CSV do Kaggle (precisa de `duckdb`) |
+`npm run build` valida a paleta e gera o site em `dist/`.
 
-`npm test` e `npm run prints` usam o Edge ou o Chrome instalado, depois do `npm run build`.
+### Como refazer os dados
+
+1. Baixe o `anime_dataset.csv` do [dataset no Kaggle](https://www.kaggle.com/datasets/patelris/anime-and-manga-dataset-2026) e ponha em `data/raw/patelris_2026/`. O arquivo usado aqui é a coleta de 24/04/2026; o SHA-256 dele está em `src/data/meta.json`.
+2. Instale Python 3 com `duckdb` e `numpy`.
+3. Rode `make data`, ou os scripts de `etl/` na ordem do `Makefile`.
+
+`etl/simples.py` gera os dados do Painel, da Corrida e do Duelo. Os outros geram os estudos da primeira versão, que o site mantém como histórico.
 
 ## Como foi feito
 

@@ -4,9 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "observable preview --no-open",
-    "build": "node scripts/validate-palette.mjs && observable build",
-    "test": "node tests/site.mjs",
-    "prints": "node scripts/prints.mjs"
+    "build": "node scripts/validate-palette.mjs && observable build"
   },
   "dependencies": {"@observablehq/framework": "1.13.4"}
 }

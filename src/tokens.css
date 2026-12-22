@@ -5,7 +5,7 @@
   --cat-1: #323ABE; --cat-2: #C97A02; --cat-3: #007D60; --cat-4: #733671; --cat-5: #0096CF; --cat-6: #C61D00;
   --seq-1: #B0E8FF; --seq-2: #5AC6FA; --seq-3: #359EDB; --seq-4: #2377B6; --seq-5: #1E538B; --seq-6: #18325D;
   --div-1: #69027C; --div-2: #A94BBE; --div-3: #D199DE; --div-4: #E9EAEE; --div-5: #90C891; --div-6: #399E43; --div-7: #066B1B;
-  /* Papéis: o que cada cor significa em todos os dashboards (docs/ux/cores.md). Componentes usam só estes, nunca --cat-*. */
+  /* Papéis: o que cada cor significa em todos os dashboards. Componentes usam só estes, nunca --cat-*. */
   --papel-a: var(--cat-1); --papel-b: var(--cat-2); --papel-acima: var(--cat-3); --papel-abaixo: var(--cat-4); --papel-tv: var(--cat-5); --papel-ona: var(--cat-6);
 }
 @media (prefers-color-scheme: dark) {

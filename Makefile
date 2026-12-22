@@ -1,5 +1,6 @@
-.PHONY: data check test extract build dev
+.PHONY: data build dev
 
+# Refaz src/data a partir do CSV do Kaggle (veja o README)
 data:
 	python etl/build.py
 	python etl/simples.py
@@ -8,17 +9,8 @@ data:
 	python etl/d4.py
 	python etl/d5.py
 
-test:
-	python -m unittest discover -s tests
-
-extract: test
-	python etl/extrair_mal.py
-
-check:
-	node scripts/validate-palette.mjs
-
-build: check
+build:
 	npm run build
 
-dev: check
+dev:
 	npm run dev
